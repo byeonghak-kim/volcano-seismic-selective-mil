@@ -1,13 +1,18 @@
 # Selective Classification of Volcano-Seismic Events from Paired Waveform Records
 
-**IEEE Access manuscript v6.4 · research software · MIT**
+Volcanic seismic signals can span the boundary between two one-minute waveform files.
+We classify each event from both records and refer uncertain predictions to an analyst.
+On 574 events from Asosan and Sakurajima, the model assigned 401 labels automatically.
+Of those, 395 were correct (98.5% accuracy at 69.9% coverage).
 
-Each catalogue event has two consecutive 60-second, three-component records.
-A shared 1D CNN encodes each record. Their elementwise mean represents the event.
-Three independently trained models estimate probabilities for A-type earthquakes,
-B-type events and tremor (A, B, T). Low-confidence cases go to expert review.
+## Model
 
-![Shared encoder, mean pooling and selective decisions](figures/Fig2.png)
+A shared 1D CNN encodes each three-component record. We average the two embeddings
+and combine the calibrated probabilities of three independently trained models.
+The predicted class (A-type, B-type or tremor) determines the confidence threshold
+for automatic classification.
+
+![Shared encoder, mean pooling and selective decisions](figures/preview/Fig2.png)
 
 ## Chronological evaluation
 
@@ -18,7 +23,7 @@ events with conflicting labels were excluded. The first validation fold used a
 five-way stratified group split (seed 42). Reuse the original assignment for
 exact comparisons: library versions can change the shuffled split.
 
-![Automatic decisions and referrals](figures/Fig3.png)
+![Automatic decisions and referrals](figures/preview/Fig3.png)
 
 | Test rule | Labels issued | Errors | Accuracy | Macro-F1 |
 |---|---:|---:|---:|---:|
@@ -34,8 +39,8 @@ The paired interval for the accuracy difference against attention spans both
 directions; these data do not establish superiority over attention.
 
 [Aggregate results for eight models](results/evaluation.json) ·
-[Archive boundaries](figures/Fig1.png) · [Risk–coverage](figures/Fig4.png) ·
-[Evaluation design](figures/Fig5.png)
+[Archive boundaries](figures/preview/Fig1.png) · [Risk–coverage](figures/preview/Fig4.png) ·
+[Evaluation design](figures/preview/Fig5.png) · [Full-resolution PNGs](figures/)
 
 Routing rows are catalogue A/B/T, columns predicted A/B/T/review. AURC averages
 prefix error rates over all test counts. Random controls report expected errors
@@ -91,20 +96,13 @@ If no candidate reaches 96% accuracy and 95% macro-F1, training exports no polic
 
 ## Reproducibility and data access
 
-The released weights were replayed on all 574 test events. The largest absolute
-probability difference from the stored ensemble was below 0.0000001. Both
-the fixed-policy counts and the confidence-ranked selection were reproduced.
-Refitting thresholds on the 1,171 validation predictions reproduced 508
-acceptances (15 errors). Reapplying the original full-precision thresholds
-to recomputed validation scores accepted 505: three boundary scores fell
-less than 0.000000007 below their cutoffs. Neither threshold set changed
-any test decision. The published cutoffs are retained without a tolerance.
+The three checkpoints reproduce the test results above. Small numerical
+differences affected three validation decisions but no test decisions.
+See [verification details](results/verification.md) for the threshold comparison
+and the scope of the training and inference tests.
 
-This is a compact training implementation. The release check exercised a
-synthetic training step, not a new 35-epoch training run. Comparator metrics
-were recalculated from archived predictions. Only the primary ensemble is
-packaged for v6.4. The [earlier release](legacy/) has a different model and
-policy; its weights, instructions and results are historical.
+The [archived attention model](legacy/) uses a different decision rule.
+Use the weights in [models/](models/) for the mean-pooling ensemble.
 
 Access waveforms through [NIED Hi-net](https://www.hinet.bosai.go.jp/).
 The MIT license covers the released code and weights. Waveforms, catalogue
