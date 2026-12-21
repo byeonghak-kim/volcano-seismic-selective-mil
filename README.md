@@ -7,7 +7,7 @@ A shared 1D CNN encodes each record. Their elementwise mean represents the event
 Three independently trained models estimate probabilities for A-type earthquakes,
 B-type events and tremor (A, B, T). Low-confidence cases go to expert review.
 
-![Shared encoder, mean pooling and selective decisions](figures/Fig2.svg)
+![Shared encoder, mean pooling and selective decisions](figures/Fig2.png)
 
 ## Chronological evaluation
 
@@ -18,7 +18,7 @@ events with conflicting labels were excluded. The first validation fold used a
 five-way stratified group split (seed 42). Reuse the original assignment for
 exact comparisons: library versions can change the shuffled split.
 
-![Automatic decisions and referrals](figures/Fig3.svg)
+![Automatic decisions and referrals](figures/Fig3.png)
 
 | Test rule | Labels issued | Errors | Accuracy | Macro-F1 |
 |---|---:|---:|---:|---:|
@@ -34,8 +34,8 @@ The paired interval for the accuracy difference against attention spans both
 directions; these data do not establish superiority over attention.
 
 [Aggregate results for eight models](results/evaluation.json) ·
-[Archive boundaries](figures/Fig1.svg) · [Risk–coverage](figures/Fig4.svg) ·
-[Evaluation design](figures/Fig5.svg)
+[Archive boundaries](figures/Fig1.png) · [Risk–coverage](figures/Fig4.png) ·
+[Evaluation design](figures/Fig5.png)
 
 Routing rows are catalogue A/B/T, columns predicted A/B/T/review. AURC averages
 prefix error rates over all test counts. Random controls report expected errors
