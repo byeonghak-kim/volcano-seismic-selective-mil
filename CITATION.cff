@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite this repository. Article metadata will be added after publication."
-title: "Selective MIL for volcano-seismic waveform archives"
+title: "Selective Classification of Volcano-Seismic Events from Paired Waveform Records"
 type: software
-version: 0.1.0
+version: 0.2.0
 repository-code: "https://github.com/byeonghak-kim/volcano-seismic-selective-mil"
 license: MIT
 authors:
