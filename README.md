@@ -101,8 +101,8 @@ differences affected three validation decisions but no test decisions.
 See [verification details](results/verification.md) for the threshold comparison
 and the scope of the training and inference tests.
 
-The [archived attention model](legacy/) uses a different decision rule.
-Use the weights in [models/](models/) for the mean-pooling ensemble.
+The [models directory](models/) contains the three mean-pooling checkpoints
+and the calibration parameters used for inference.
 
 Access waveforms through [NIED Hi-net](https://www.hinet.bosai.go.jp/).
 The MIT license covers the released code and weights. Waveforms, catalogue
